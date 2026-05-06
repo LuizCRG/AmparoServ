@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início | Amparo Serviços</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Global Data -->
+    <script src="js/data.js"></script>
+</head>
+<body>
+    <!-- HEADER ESTÁTICO -->
+    <header id="main-header" class="sticky-header">
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <i class="ph ph-map-pin-line"></i>
+                <span class="logo-text">Amparo Serviços</span>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link active">Início</a>
+                <a href="busca.html" class="nav-link">Buscar Serviços</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Abrir menu">
+                <i class="ph ph-list"></i>
+            </button>
+            <div class="mobile-menu-overlay"></div>
+            <div class="mobile-menu">
+                <div class="mobile-menu-header">
+                    <span class="logo-text">Menu</span>
+                    <button class="close-menu-btn" aria-label="Fechar menu"><i class="ph ph-x"></i></button>
+                </div>
+                <nav class="mobile-nav">
+                    <a href="index.html" class="nav-link active">Início</a>
+                    <a href="busca.html" class="nav-link">Buscar Serviços</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Serviços Públicos de <span class="text-gradient">Amparo</span> na palma da mão.</h1>
+                    <p class="hero-description">Consulte endereços, informações e serviços oferecidos pela administração municipal de Amparo (SP). Tudo rápido, simples e acessível.</p>
+                    <div class="hero-actions">
+                        <a href="busca.html" class="btn-primary hero-btn">
+                            Buscar Serviços <i class="ph ph-magnifying-glass"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Mapa estático na home -->
+                <div class="hero-map-wrapper fade-in-right">
+                    <div id="hero-map" class="map-container"></div>
+                    <div class="map-overlay"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categorias Section -->
+        <section class="categories-section" style="padding: 4rem 0 2rem 0; background-color: var(--color-background); text-align: center;">
+            <div class="container text-center">
+                <h2 class="section-title" style="margin-bottom: 0.5rem; color: var(--color-text);">Categorias</h2>
+                <p class="section-subtitle" style="margin-bottom: 3rem; color: var(--color-text-light);">Explore por área de interesse</p>
+                
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+                    <!-- Card Saúde -->
+                    <a href="busca.html?categoria=Saúde" class="category-grid-card" style="--cat-color: #ffeff1; --cat-border: #fdd8de; --cat-icon: #f43f5e;">
+                        <i class="ph ph-heart"></i>
+                        <span>Saúde</span>
+                    </a>
+                    <!-- Card Educação -->
+                    <a href="busca.html?categoria=Educação" class="category-grid-card" style="--cat-color: #f0fdf4; --cat-border: #dcfce7; --cat-icon: #22c55e;">
+                        <i class="ph ph-graduation-cap" style="color: #3b82f6;"></i>
+                        <span>Educação</span>
+                    </a>
+                    <!-- Card Segurança -->
+                    <a href="busca.html?categoria=Segurança" class="category-grid-card" style="--cat-color: #fffbeb; --cat-border: #fef3c7; --cat-icon: #f59e0b;">
+                        <i class="ph ph-shield"></i>
+                        <span>Segurança</span>
+                    </a>
+                    <!-- Card Assistência Social -->
+                    <a href="busca.html?categoria=Assistência Social" class="category-grid-card" style="--cat-color: #ecfdf5; --cat-border: #d1fae5; --cat-icon: #10b981;">
+                        <i class="ph ph-users-three"></i>
+                        <span>Assistência Social</span>
+                    </a>
+                    <!-- Card Serviços Públicos -->
+                    <a href="busca.html?categoria=Serviços Públicos" class="category-grid-card" style="--cat-color: #faf5ff; --cat-border: #f3e8ff; --cat-icon: #a855f7;">
+                        <i class="ph ph-buildings"></i>
+                        <span>Serviços Públicos</span>
+                    </a>
+                    <!-- Card Serviços Digitais -->
+                    <a href="busca.html?categoria=Serviços Digitais" class="category-grid-card" style="--cat-color: #eef2ff; --cat-border: #c7d2fe; --cat-icon: #6366f1;">
+                        <i class="ph ph-desktop"></i>
+                        <span>Serviços Digitais</span>
+                    </a>
+                    <!-- Card Cartão Cidadão -->
+                    <a href="busca.html?categoria=Cartão Cidadão" class="category-grid-card" style="--cat-color: #eef2ff; --cat-border: #c7d2fe; --cat-icon: #6366f1;">
+                        <i class="ph ph-identification-card"></i>
+                        <span>Cartão Cidadão</span>
+                    </a>
+                    <!-- Card Tributos -->
+                    <a href="busca.html?categoria=Tributos" class="category-grid-card" style="--cat-color: #fef3c7; --cat-border: #fde68a; --cat-icon: #f59e0b;">
+                        <i class="ph ph-currency-dollar"></i>
+                        <span>Tributos</span>
+                    </a>
+                    <!-- Card Ouvidoria -->
+                    <a href="busca.html?categoria=Ouvidoria" class="category-grid-card" style="--cat-color: #fee2e2; --cat-border: #fecaca; --cat-icon: #ef4444;">
+                        <i class="ph ph-chat-centered-text"></i>
+                        <span>Ouvidoria</span>
+                    </a>
+                    <!-- Card Portal do Cidadão -->
+                    <a href="busca.html?categoria=Portal do Cidadão" class="category-grid-card" style="--cat-color: #d1fae5; --cat-border: #a7f3d0; --cat-icon: #10b981;">
+                        <i class="ph ph-desktop"></i>
+                        <span>Portal do Cidadão</span>
+                    </a>
+                    <!-- Card Protocolo -->
+                    <a href="busca.html?categoria=Protocolo" class="category-grid-card" style="--cat-color: #ede9fe; --cat-border: #ddd6fe; --cat-icon: #8b5cf6;">
+                        <i class="ph ph-file-text"></i>
+                        <span>Protocolo</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Serviços -->
+        <section class="preview-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-title-wrapper">
+                        <h2 class="section-title">Serviços mais buscados</h2>
+                        <span class="section-subtitle">Unidades mais acessadas pelos cidadãos</span>
+                    </div>
+                    <a href="busca.html" class="btn-text">Ver todos <i class="ph ph-caret-right"></i></a>
+                </div>
+                <div class="services-grid" id="home-preview">
+                    <!-- Cards construídos pelo Javascript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Como funciona Section -->
+        <section class="how-it-works-section bg-light" style="padding: 4rem 0;">
+            <div class="container text-center">
+                <h2 class="section-title" style="margin-bottom: 2rem;">Como funciona o portal?</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div class="shadow-sm rounded-box p-4 bg-white">
+                        <i class="ph ph-magnifying-glass text-gradient" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>1. Busque o Serviço</h3>
+                        <p class="text-light text-sm mt-2">Utilize nossa barra de pesquisa inteligente e filtros de categorias para encontrar rapidamente o que necessita.</p>
+                    </div>
+                    <div class="shadow-sm rounded-box p-4 bg-white">
+                        <i class="ph ph-map-pin text-gradient" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>2. Encontre a Localização</h3>
+                        <p class="text-light text-sm mt-2">Veja os detalhes completos, desde serviços oferecidos até a exata localização mostrada em mapas dinâmicos.</p>
+                    </div>
+                    <div class="shadow-sm rounded-box p-4 bg-white">
+                        <i class="ph ph-map-trifold text-gradient" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>3. Vá até lá</h3>
+                        <p class="text-light text-sm mt-2">Um clique e você já abre a rota calculada direto no seu celular pelo Google Maps até a porta do local!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER ESTÁTICO -->
+    <footer id="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <i class="ph ph-map-pin-line"></i>
+                <span>Amparo Serviços</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Início</a>
+                <a href="busca.html">Buscar</a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2024 Catálogo de Serviços Públicos Amparo. Desenvolvido para facilitar a vida do cidadão.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    
+    <!-- Scripts Principais -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Renderiza Preview Cards (primeiros 4)
+            const previewContainer = document.getElementById('home-preview');
+            const destaques = servicosData.slice(0, 4);
+            
+            destaques.forEach((srv) => {
+                const cardHtml = criarCardHTML(srv);
+                previewContainer.innerHTML += cardHtml;
+            });
+
+            // Inicializa Mapa
+            const mapContainer = document.getElementById('hero-map');
+            if(mapContainer) {
+                renderizarMapaGlobal('hero-map', servicosData, false);
+            }
+        });
+    </script>
+</body>
+</html>

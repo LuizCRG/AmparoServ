@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes | Amparo Serviços</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js"></script>
+</head>
+<body>
+    <!-- HEADER ESTÁTICO -->
+    <header id="main-header" class="sticky-header">
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <i class="ph ph-map-pin-line"></i>
+                <span class="logo-text">Amparo Serviços</span>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="busca.html" class="nav-link">Buscar Serviços</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Abrir menu">
+                <i class="ph ph-list"></i>
+            </button>
+            <div class="mobile-menu-overlay"></div>
+            <div class="mobile-menu">
+                <div class="mobile-menu-header">
+                    <span class="logo-text">Menu</span>
+                    <button class="close-menu-btn" aria-label="Fechar menu"><i class="ph ph-x"></i></button>
+                </div>
+                <nav class="mobile-nav">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="busca.html" class="nav-link">Buscar Serviços</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="detalhes-main">
+        <div class="container mt-4 mb-4 text-center">
+            <div class="empty-state shadow-sm rounded-box p-4" id="loading-card">
+                <h2>Carregando informações...</h2>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER ESTÁTICO -->
+    <footer id="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <i class="ph ph-map-pin-line"></i>
+                <span>Amparo Serviços</span>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2024 Catálogo de Serviços Públicos Amparo. Desenvolvido para facilitar a vida do cidadão.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    
+    <!-- Scripts Principais -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initDetailsPage();
+        });
+    </script>
+</body>
+</html>

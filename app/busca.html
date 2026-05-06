@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar | Amparo Serviços</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Global Data -->
+    <script src="js/data.js"></script>
+</head>
+<body>
+    <!-- HEADER ESTÁTICO -->
+    <header id="main-header" class="sticky-header">
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <i class="ph ph-map-pin-line"></i>
+                <span class="logo-text">Amparo Serviços</span>
+            </a>
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="busca.html" class="nav-link active">Buscar Serviços</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Abrir menu">
+                <i class="ph ph-list"></i>
+            </button>
+            <div class="mobile-menu-overlay"></div>
+            <div class="mobile-menu">
+                <div class="mobile-menu-header">
+                    <span class="logo-text">Menu</span>
+                    <button class="close-menu-btn" aria-label="Fechar menu"><i class="ph ph-x"></i></button>
+                </div>
+                <nav class="mobile-nav">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="busca.html" class="nav-link active">Buscar Serviços</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="search-header bg-light">
+            <div class="container">
+                <h1 class="page-title">Buscar Serviços</h1>
+                <p class="page-subtitle">Utilize os filtros abaixo para encontrar o que procura.</p>
+                <div class="filter-bar mt-2">
+                    <div class="search-input-wrapper">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Buscar por nome, bairro ou endereço...">
+                    </div>
+                    <div class="filter-select-wrapper">
+                        <i class="ph ph-funnel"></i>
+                        <select id="category-select">
+                            <option value="Todas">Todas Categorias</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Educação">Educação</option>
+                            <option value="Segurança">Segurança</option>
+                            <option value="Assistência Social">Assistência Social</option>
+                            <option value="Serviços Públicos">Serviços Públicos</option>
+                            <option value="Serviços Digitais">Serviços Digitais</option>
+                            <option value="Cartão Cidadão">Cartão Cidadão</option>
+                            <option value="Tributos">Tributos</option>
+                            <option value="Ouvidoria">Ouvidoria</option>
+                            <option value="Portal do Cidadão">Portal do Cidadão</option>
+                            <option value="Protocolo">Protocolo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-layout container mt-4 mb-4">
+            <div class="search-results-section">
+                <div class="results-header mb-2">
+                    <h2 class="results-count" id="results-count">Carregando...</h2>
+                </div>
+                <div class="services-grid services-grid-search" id="search-results"></div>
+            </div>
+            
+            <div class="search-map-section">
+                <div class="map-sticky-container shadow-md rounded-box">
+                    <div id="search-map" class="map-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER ESTÁTICO -->
+    <footer id="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <i class="ph ph-map-pin-line"></i>
+                <span>Amparo Serviços</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Início</a>
+                <a href="busca.html">Buscar</a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2024 Catálogo de Serviços Públicos Amparo. Desenvolvido para facilitar a vida do cidadão.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    
+    <!-- Scripts Principais -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initSearchPage();
+        });
+    </script>
+</body>
+</html>
